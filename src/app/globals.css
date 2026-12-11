@@ -1173,7 +1173,7 @@ a {
 }
 
 .project-card {
-  flex: 0 0 clamp(290px, 41vw, 540px);
+  flex: 0 0 calc((100% - 2 * var(--margin) - var(--gutter)) / 2);
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
@@ -1226,9 +1226,9 @@ a {
   color: var(--muted);
 }
 
-@media (max-width: 680px) {
+@media (max-width: 780px) {
   .project-card {
-    flex: 0 0 82vw;
+    flex: 0 0 calc(100% - 2 * var(--margin));
   }
 }
 

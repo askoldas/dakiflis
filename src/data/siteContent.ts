@@ -328,16 +328,32 @@ export const clientsContent = {
       id: "test-1",
       quote:
         "Sample quote for layout preview: Every mitered corner and floor slope was executed to millimeter tolerances, and coordination with plumbing kept the entire renovation on schedule.",
-      attribution: "Sample Client Reference — Private Homeowner",
-      projectType: "Bathroom Renovation (Sample)",
+      attribution: "Sample Client Reference",
+      projectType: "Private Homeowner — Bathroom Renovation (Sample)",
       isSample: true,
     },
     {
       id: "test-2",
       quote:
         "Sample quote for layout preview: Having one lead specialist manage layout lines across the full commercial floor gave our site team complete clarity from substrate prep to handover.",
-      attribution: "Sample Client Reference — Project Manager",
-      projectType: "Commercial Tiling (Sample)",
+      attribution: "Sample Client Reference",
+      projectType: "Site Manager — Commercial Tiling (Sample)",
+      isSample: true,
+    },
+    {
+      id: "test-3",
+      quote:
+        "Sample quote for layout preview: The herringbone feature wall and mitered stone reveals arrived flush with every joinery edge. Clean, methodical work with zero wasted material.",
+      attribution: "Sample Client Reference",
+      projectType: "Interior Architect — Specialist Feature Tiling (Sample)",
+      isSample: true,
+    },
+    {
+      id: "test-4",
+      quote:
+        "Sample quote for layout preview: Preparation and subfloor leveling across the kitchen and hallway were thorough, leaving continuous grout lines and perfectly flush thresholds.",
+      attribution: "Sample Client Reference",
+      projectType: "Private Homeowner — Residential Tiling (Sample)",
       isSample: true,
     },
   ] as TestimonialEntry[],

@@ -19,6 +19,7 @@ export function ClientsSection() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(true);
+  const [feedbackIndex, setFeedbackIndex] = useState(0);
 
   const visibleProjects =
     activeFilter === "all"
@@ -26,6 +27,9 @@ export function ClientsSection() {
       : clientsContent.projects.filter(
           (project) => project.category === activeFilter
         );
+
+  const testimonials = clientsContent.testimonials;
+  const activeTestimonial = testimonials[feedbackIndex] ?? testimonials[0];
 
   const updateScrollBounds = useCallback(() => {
     const track = trackRef.current;
@@ -83,6 +87,15 @@ export function ClientsSection() {
       event.preventDefault();
       scrollCarousel(-1);
     }
+  };
+
+  const stepFeedback = (direction: -1 | 1) => {
+    setFeedbackIndex((current) => {
+      const next = current + direction;
+      if (next < 0) return 0;
+      if (next >= testimonials.length) return testimonials.length - 1;
+      return next;
+    });
   };
 
   return (
@@ -204,36 +217,88 @@ export function ClientsSection() {
       </div>
 
       <div className="wrap">
-        <RevealBlock className="clients-bottom">
-          <div>
-            <h3 className="type-subhead" style={{ marginBottom: "1.5rem" }}>
-              Client references
-            </h3>
-            <div className="client-slots">
-              {clientsContent.clientPlaceholders.map((item) => (
-                <div key={item.slot} className="client-slot">
-                  <p className="client-slot__name">{item.slot}</p>
-                  <p className="client-slot__status">{item.status}</p>
-                </div>
-              ))}
+        {/* Row 1: Client references */}
+        <RevealBlock className="clients-references-row">
+          <h3 className="clients-row-label">Client references</h3>
+          <div className="client-slots-row">
+            {clientsContent.clientPlaceholders.map((item) => (
+              <div key={item.slot} className="client-slot">
+                <p className="client-slot__name">{item.slot}</p>
+                <p className="client-slot__status">{item.status}</p>
+              </div>
+            ))}
+          </div>
+        </RevealBlock>
+
+        {/* Row 2: Client feedback (editorial endorsement layout) */}
+        <RevealBlock className="feedback-row">
+          <div className="feedback-bar">
+            <h3 className="clients-row-label">Client feedback</h3>
+
+            <div className="feedback-controls">
+              <span className="feedback-counter" aria-live="polite">
+                {feedbackIndex + 1} / {testimonials.length}
+              </span>
+              <button
+                type="button"
+                className="feedback-arrow"
+                aria-label="Previous client feedback"
+                disabled={feedbackIndex === 0}
+                onClick={() => stepFeedback(-1)}
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M15.5 10H4.5M4.5 10L9 5.5M4.5 10L9 14.5"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="square"
+                  />
+                </svg>
+              </button>
+              <button
+                type="button"
+                className="feedback-arrow"
+                aria-label="Next client feedback"
+                disabled={feedbackIndex === testimonials.length - 1}
+                onClick={() => stepFeedback(1)}
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="square"
+                  />
+                </svg>
+              </button>
             </div>
           </div>
 
-          <div>
-            <h3 className="type-subhead" style={{ marginBottom: "1.5rem" }}>
-              Client feedback
-            </h3>
-            <div className="testimonials-stack">
-              {clientsContent.testimonials.map((entry) => (
-                <article key={entry.id} className="testimonial-card">
-                  <blockquote>“{entry.quote}”</blockquote>
-                  <div className="testimonial-card__footer">
-                    <span>{entry.attribution}</span>
-                    <span>{entry.projectType}</span>
-                  </div>
-                </article>
-              ))}
+          <div className="feedback-stage">
+            <div className="feedback-author">
+              <p className="feedback-author__name">
+                {activeTestimonial.attribution}
+              </p>
+              <p className="feedback-author__role">
+                {activeTestimonial.projectType}
+              </p>
             </div>
+
+            <blockquote className="feedback-quote">
+              {activeTestimonial.quote}
+            </blockquote>
           </div>
         </RevealBlock>
       </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { clientsContent, ServiceCategoryId } from "@/data/siteContent";
 import { RevealBlock } from "@/components/RevealBlock";
 
@@ -16,6 +16,9 @@ const FILTER_OPTIONS: { id: FilterOption; label: string }[] = [
 
 export function ClientsSection() {
   const [activeFilter, setActiveFilter] = useState<FilterOption>("all");
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [canScrollPrev, setCanScrollPrev] = useState(false);
+  const [canScrollNext, setCanScrollNext] = useState(true);
 
   const visibleProjects =
     activeFilter === "all"
@@ -23,6 +26,64 @@ export function ClientsSection() {
       : clientsContent.projects.filter(
           (project) => project.category === activeFilter
         );
+
+  const updateScrollBounds = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const tolerance = 4;
+    setCanScrollPrev(track.scrollLeft > tolerance);
+    setCanScrollNext(
+      track.scrollLeft + track.clientWidth < track.scrollWidth - tolerance
+    );
+  }, []);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    track.scrollTo({ left: 0, behavior: "auto" });
+    const raf = requestAnimationFrame(updateScrollBounds);
+
+    const resizeObserver = new ResizeObserver(() => {
+      updateScrollBounds();
+    });
+    resizeObserver.observe(track);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      resizeObserver.disconnect();
+    };
+  }, [activeFilter, updateScrollBounds]);
+
+  const scrollCarousel = (direction: -1 | 1) => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const firstCard = track.querySelector<HTMLElement>(".project-card");
+    const computedGap = parseFloat(getComputedStyle(track).columnGap || "24");
+    const step = firstCard
+      ? firstCard.offsetWidth + computedGap
+      : track.clientWidth * 0.8;
+
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    track.scrollBy({
+      left: direction * step,
+      behavior: prefersReduced ? "auto" : "smooth",
+    });
+  };
+
+  const handleTrackKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      scrollCarousel(1);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      scrollCarousel(-1);
+    }
+  };
 
   return (
     <section id="clients" className="clients" aria-labelledby="clients-heading">
@@ -36,49 +97,113 @@ export function ClientsSection() {
           <p className="type-lead clients__intro">{clientsContent.intro}</p>
         </div>
 
-        <div
-          className="filter-row"
-          role="group"
-          aria-label="Filter projects by service category"
-        >
-          {FILTER_OPTIONS.map((option) => (
+        <div className="clients__controls">
+          <div
+            className="filter-row"
+            role="group"
+            aria-label="Filter projects by service category"
+          >
+            {FILTER_OPTIONS.map((option) => (
+              <button
+                key={option.id}
+                type="button"
+                className="filter-btn"
+                aria-pressed={activeFilter === option.id}
+                onClick={() => setActiveFilter(option.id)}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+
+          <div
+            className="carousel-nav"
+            role="group"
+            aria-label="Browse selected projects"
+          >
             <button
-              key={option.id}
               type="button"
-              className="filter-btn"
-              aria-pressed={activeFilter === option.id}
-              onClick={() => setActiveFilter(option.id)}
+              className="carousel-arrow"
+              aria-label="Previous projects"
+              disabled={!canScrollPrev}
+              onClick={() => scrollCarousel(-1)}
             >
-              {option.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="projects-grid">
-          {visibleProjects.map((project) => (
-            <article key={project.id} className="project-card">
-              <figure className="project-card__media" style={{ margin: 0 }}>
-                <img
-                  src={project.image}
-                  alt={project.imageAlt}
-                  width={1200}
-                  height={900}
-                  loading="lazy"
-                  decoding="async"
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12.5 4.5L7 10L12.5 15.5"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="square"
                 />
-              </figure>
-
-              <div className="project-card__meta">
-                <span>{project.categoryLabel}</span>
-                <span>{project.format}</span>
-              </div>
-
-              <h3 className="project-card__title">{project.title}</h3>
-              <p className="project-card__summary">{project.summary}</p>
-            </article>
-          ))}
+              </svg>
+            </button>
+            <button
+              type="button"
+              className="carousel-arrow"
+              aria-label="Next projects"
+              disabled={!canScrollNext}
+              onClick={() => scrollCarousel(1)}
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M7.5 4.5L13 10L7.5 15.5"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="square"
+                />
+              </svg>
+            </button>
+          </div>
         </div>
+      </div>
 
+      <div
+        ref={trackRef}
+        className="projects-carousel"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Selected projects"
+        tabIndex={0}
+        onScroll={updateScrollBounds}
+        onKeyDown={handleTrackKeyDown}
+      >
+        {visibleProjects.map((project) => (
+          <article key={project.id} className="project-card">
+            <figure className="project-card__media" style={{ margin: 0 }}>
+              <img
+                src={project.image}
+                alt={project.imageAlt}
+                width={1200}
+                height={900}
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+
+            <div className="project-card__meta">
+              <span>{project.categoryLabel}</span>
+              <span>{project.format}</span>
+            </div>
+
+            <h3 className="project-card__title">{project.title}</h3>
+            <p className="project-card__summary">{project.summary}</p>
+          </article>
+        ))}
+      </div>
+
+      <div className="wrap">
         <RevealBlock className="clients-bottom">
           <div>
             <h3 className="type-subhead" style={{ marginBottom: "1.5rem" }}>

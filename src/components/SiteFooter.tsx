@@ -5,7 +5,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="wrap">
         <div className="site-footer__top">
-          <p className="site-footer__note">{contactContent.prototypeNote}</p>
+          <p className="site-footer__note">{contactContent.footerStatement}</p>
 
           <nav className="site-footer__links" aria-label="Footer navigation">
             {siteMeta.navigation.map((item) => (

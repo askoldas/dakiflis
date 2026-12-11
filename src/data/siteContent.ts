@@ -354,6 +354,6 @@ export const contactContent = {
   emailValue: "post@dakiflis.no",
   phoneLabel: "Telephone",
   phoneValue: "+47 966 55 658",
-  prototypeNote:
-    "Prototype notice: Generated monochrome architectural photography, sample project descriptions, and sample testimonials are temporary placeholders prepared for visual review and must be replaced with verified DAKIFLIS project assets prior to launch.",
+  footerStatement:
+    "DAKIFLIS delivers specialist tiling and bathroom renovations across Norway — from large-scale commercial floors to intricate architectural details. Every project is overseen hands-on from initial layout geometry to final joint inspection.",
 };

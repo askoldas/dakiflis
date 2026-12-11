@@ -49,8 +49,9 @@ export interface TestimonialEntry {
 }
 
 export const siteMeta = {
-  workingBrandName: "NORDFLIS",
-  workingBrandSubtitle: "Working prototype identity",
+  brandName: "DAKIFLIS",
+  logoImage: "/images/dakiflis-logo.png",
+  markImage: "/images/dakiflis-mark.png",
   country: "Norway",
   heroHeadlineLine1: "Beyond Ordinary",
   heroHeadlineLine2: "Tiling.",
@@ -350,9 +351,9 @@ export const contactContent = {
   serviceAreaLabel: "Service area",
   serviceAreaValue: "Norway — specific operating region to be confirmed",
   emailLabel: "Direct email",
-  emailValue: "post@company-domain.no (placeholder)",
+  emailValue: "post@dakiflis.no",
   phoneLabel: "Telephone",
-  phoneValue: "+47 000 00 000 (placeholder)",
+  phoneValue: "+47 966 55 658",
   prototypeNote:
-    "Prototype notice: Working brand name, generated monochrome architectural photography, sample project descriptions, and sample testimonials are temporary placeholders prepared for visual review and must be replaced with verified company assets prior to launch.",
+    "Prototype notice: Generated monochrome architectural photography, sample project descriptions, and sample testimonials are temporary placeholders prepared for visual review and must be replaced with verified DAKIFLIS project assets prior to launch.",
 };

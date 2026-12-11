@@ -19,9 +19,17 @@ export function SiteFooter() {
         <a
           href="#top"
           className="site-footer__wordmark"
-          aria-label="Return to top of page"
+          aria-label={`${siteMeta.brandName} — return to top of page`}
         >
-          {siteMeta.workingBrandName}
+          <img
+            src={siteMeta.logoImage}
+            alt={siteMeta.brandName}
+            width={1024}
+            height={240}
+            className="site-footer__logo-img"
+            loading="lazy"
+            decoding="async"
+          />
         </a>
       </div>
     </footer>

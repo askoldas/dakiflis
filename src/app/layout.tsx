@@ -10,11 +10,11 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Beyond Ordinary Tiling | Specialist Tiling & Renovation in Norway",
+  title: "DAKIFLIS | Beyond Ordinary Tiling — Specialist Tiling in Norway",
   description:
-    "Expert tiling solutions and exceptional craftsmanship across Norway. Industrial and commercial tiling, residential tiling, specialist feature tiling, and complete bathroom renovations.",
+    "DAKIFLIS delivers expert tiling solutions and exceptional craftsmanship across Norway. Industrial and commercial tiling, residential tiling, specialist feature tiling, and complete bathroom renovations.",
   openGraph: {
-    title: "Beyond Ordinary Tiling | Specialist Tiling & Renovation in Norway",
+    title: "DAKIFLIS | Beyond Ordinary Tiling",
     description:
       "Expert tiling solutions. Exceptional craftsmanship. From large-scale projects to intricate details.",
     type: "website",

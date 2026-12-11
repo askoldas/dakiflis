@@ -20,8 +20,18 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="wrap site-header__inner">
-        <a href="#top" className="site-header__logo" aria-label="Return to top">
-          {siteMeta.workingBrandName}
+        <a
+          href="#top"
+          className="site-header__logo"
+          aria-label={`${siteMeta.brandName} — return to top`}
+        >
+          <img
+            src={siteMeta.logoImage}
+            alt={siteMeta.brandName}
+            width={1024}
+            height={240}
+            className="site-header__logo-img"
+          />
         </a>
 
         <nav className="site-header__nav" aria-label="Primary navigation">
@@ -55,9 +65,16 @@ export function SiteHeader() {
             <a
               href="#top"
               className="site-header__logo"
+              aria-label={`${siteMeta.brandName} — return to top`}
               onClick={() => setMenuOpen(false)}
             >
-              {siteMeta.workingBrandName}
+              <img
+                src={siteMeta.logoImage}
+                alt={siteMeta.brandName}
+                width={1024}
+                height={240}
+                className="site-header__logo-img site-header__logo-img--inverted"
+              />
             </a>
             <button
               type="button"

@@ -187,11 +187,20 @@ a {
 }
 
 .site-header__logo {
-  font-size: 1.0625rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
   text-decoration: none;
-  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.site-header__logo-img {
+  display: block;
+  width: auto;
+  height: clamp(22px, 2.2vw, 28px);
+}
+
+.site-header__logo-img--inverted {
+  filter: brightness(0) invert(1);
 }
 
 .site-header__nav {
@@ -1290,6 +1299,19 @@ a {
   color: var(--dark-ink);
 }
 
+.contact__detail-link {
+  text-decoration: none;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 0.07em;
+  align-self: flex-start;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contact__detail-link:hover {
+    text-decoration: underline;
+  }
+}
+
 .contact-form {
   background-color: var(--dark-surface);
   padding: clamp(1.75rem, 3.5vw, 3rem);
@@ -1410,14 +1432,15 @@ textarea.field-input {
 .site-footer__wordmark {
   display: block;
   width: 100%;
-  font-size: clamp(3.25rem, 15.5vw, 14.5rem);
-  font-weight: 600;
-  line-height: 0.85;
-  letter-spacing: -0.05em;
-  color: var(--dark-ink);
   text-decoration: none;
-  user-select: none;
-  overflow: hidden;
+  padding-top: 0.5rem;
+}
+
+.site-footer__logo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: brightness(0) invert(1);
 }
 
 /* Scroll reveal utility (accessible fallback: visible by default, subtle transition when observed) */

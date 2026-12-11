@@ -42,17 +42,23 @@ export function ContactSection() {
               <span className="contact__detail-label">
                 {contactContent.emailLabel}
               </span>
-              <span className="contact__detail-value">
+              <a
+                href={`mailto:${contactContent.emailValue}`}
+                className="contact__detail-value contact__detail-link"
+              >
                 {contactContent.emailValue}
-              </span>
+              </a>
             </div>
             <div className="contact__detail-item">
               <span className="contact__detail-label">
                 {contactContent.phoneLabel}
               </span>
-              <span className="contact__detail-value">
+              <a
+                href={`tel:${contactContent.phoneValue.replace(/\s+/g, "")}`}
+                className="contact__detail-value contact__detail-link"
+              >
                 {contactContent.phoneValue}
-              </span>
+              </a>
             </div>
           </div>
         </div>

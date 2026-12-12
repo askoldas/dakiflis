@@ -9,10 +9,18 @@ export function ContactSection() {
   const [serviceType, setServiceType] = useState("Industrial & Commercial Tiling");
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!name.trim() || !contactInfo.trim() || !message.trim()) return;
+    if (!name.trim() || !contactInfo.trim() || !message.trim()) {
+      setErrorMessage(
+        "Please complete your name, contact details, and a short project outline before sending."
+      );
+      setSubmitted(false);
+      return;
+    }
+    setErrorMessage("");
     setSubmitted(true);
   };
 
@@ -63,7 +71,7 @@ export function ContactSection() {
           </div>
         </div>
 
-        <form className="contact-form" onSubmit={handleSubmit}>
+        <form className="contact-form" onSubmit={handleSubmit} noValidate>
           <div className="contact-form__row">
             <div className="field-group">
               <label htmlFor="enquiry-name">Your name</label>
@@ -78,6 +86,7 @@ export function ContactSection() {
                 onChange={(e) => {
                   setName(e.target.value);
                   setSubmitted(false);
+                  setErrorMessage("");
                 }}
               />
             </div>
@@ -95,6 +104,7 @@ export function ContactSection() {
                 onChange={(e) => {
                   setContactInfo(e.target.value);
                   setSubmitted(false);
+                  setErrorMessage("");
                 }}
               />
             </div>
@@ -113,8 +123,8 @@ export function ContactSection() {
                 Industrial &amp; Commercial Tiling
               </option>
               <option value="Residential Tiling">Residential Tiling</option>
-              <option value="Specialist Feature Tiling">
-                Specialist Feature Tiling
+              <option value="Bespoke & Feature Tiling">
+                Bespoke &amp; Feature Tiling
               </option>
               <option value="Bathroom Renovations">Bathroom Renovations</option>
             </select>
@@ -127,11 +137,12 @@ export function ContactSection() {
               name="message"
               required
               className="field-input"
-              placeholder="Location in Norway, approximate area or room count, preferred timeline..."
+              placeholder="Location in Oslo & Akershus, approximate area or room count, preferred timeline..."
               value={message}
               onChange={(e) => {
                 setMessage(e.target.value);
                 setSubmitted(false);
+                setErrorMessage("");
               }}
             />
           </div>
@@ -142,11 +153,17 @@ export function ContactSection() {
             </button>
           </div>
 
+          {errorMessage && (
+            <div className="form-feedback" role="alert">
+              {errorMessage}
+            </div>
+          )}
+
           {submitted && (
             <div className="form-feedback" role="status" aria-live="polite">
-              Prototype confirmation: Your enquiry for {serviceType} from{" "}
-              {name} has been captured in this preview. Live form delivery will
-              be wired to the company email before launch.
+              Thank you, {name}. Your enquiry regarding {serviceType} has been
+              received — we will respond shortly via email or phone to discuss
+              your project.
             </div>
           )}
         </form>

@@ -1,7 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { clientsContent, ServiceCategoryId } from "@/data/siteContent";
+import {
+  ClientReferenceEntry,
+  clientsContent,
+  ServiceCategoryId,
+} from "@/data/siteContent";
 import { RevealBlock } from "@/components/RevealBlock";
 
 type FilterOption = "all" | ServiceCategoryId;
@@ -10,9 +14,145 @@ const FILTER_OPTIONS: { id: FilterOption; label: string }[] = [
   { id: "all", label: "All disciplines" },
   { id: "industrial-commercial", label: "Industrial & Commercial" },
   { id: "residential", label: "Residential" },
-  { id: "specialist-feature", label: "Specialist Feature" },
+  { id: "specialist-feature", label: "Bespoke & Feature" },
   { id: "bathroom-renovations", label: "Bathroom Renovations" },
 ];
+
+function PartnerLogo({
+  logoId,
+  name,
+}: {
+  logoId: ClientReferenceEntry["logoId"];
+  name: string;
+}) {
+  if (logoId === "skande") {
+    return (
+      <svg
+        viewBox="0 0 240 56"
+        width="240"
+        height="56"
+        role="img"
+        aria-label={name}
+        className="client-logo-svg"
+      >
+        <g fill="currentColor">
+          <rect x="0" y="10" width="16" height="36" />
+          <rect x="20" y="10" width="16" height="16" />
+          <rect x="20" y="30" width="16" height="16" fillOpacity="0.32" />
+          <text
+            x="50"
+            y="36"
+            fontFamily="inherit"
+            fontSize="22"
+            fontWeight="800"
+            letterSpacing="-0.04em"
+          >
+            SKANDE
+          </text>
+        </g>
+      </svg>
+    );
+  }
+
+  if (logoId === "fjord") {
+    return (
+      <svg
+        viewBox="0 0 240 56"
+        width="240"
+        height="56"
+        role="img"
+        aria-label={name}
+        className="client-logo-svg"
+      >
+        <g fill="currentColor">
+          <polygon points="0,46 18,10 34,10 16,46" />
+          <polygon points="22,46 36,18 44,18 30,46" fillOpacity="0.38" />
+          <text
+            x="56"
+            y="31"
+            fontFamily="inherit"
+            fontSize="24"
+            fontWeight="700"
+            letterSpacing="0.06em"
+          >
+            FJORD
+          </text>
+          <text
+            x="57"
+            y="45"
+            fontFamily="inherit"
+            fontSize="10"
+            fontWeight="500"
+            letterSpacing="0.14em"
+            fillOpacity="0.65"
+          >
+            BYGG &amp; ANLEGG
+          </text>
+        </g>
+      </svg>
+    );
+  }
+
+  if (logoId === "atelier") {
+    return (
+      <svg
+        viewBox="0 0 240 56"
+        width="240"
+        height="56"
+        role="img"
+        aria-label={name}
+        className="client-logo-svg"
+      >
+        <g fill="none" stroke="currentColor" strokeWidth="1.75">
+          <rect x="1" y="10" width="36" height="36" />
+          <line x1="1" y1="28" x2="37" y2="28" />
+          <line x1="19" y1="10" x2="19" y2="46" />
+          <path d="M19 28 A18 18 0 0 1 37 46" />
+        </g>
+        <text
+          x="51"
+          y="35"
+          fill="currentColor"
+          fontFamily="Georgia, 'Times New Roman', serif"
+          fontSize="23"
+          fontWeight="400"
+          letterSpacing="0.02em"
+        >
+          Atelier Vest
+        </text>
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      viewBox="0 0 240 56"
+      width="240"
+      height="56"
+      role="img"
+      aria-label={name}
+      className="client-logo-svg"
+    >
+      <g fill="currentColor">
+        <polygon points="18,6 35,16 18,26 1,16" />
+        <polygon points="1,20 16,29 16,46 1,37" fillOpacity="0.42" />
+        <polygon points="35,20 20,29 20,46 35,37" />
+        <text
+          x="48"
+          y="35"
+          fontFamily="inherit"
+          fontSize="20"
+          letterSpacing="-0.02em"
+        >
+          <tspan fontWeight="700">nordic</tspan>
+          <tspan fontWeight="300" fillOpacity="0.78">
+            eiendom
+          </tspan>
+        </text>
+      </g>
+    </svg>
+  );
+}
 
 export function ClientsSection() {
   const [activeFilter, setActiveFilter] = useState<FilterOption>("all");
@@ -217,14 +357,16 @@ export function ClientsSection() {
       </div>
 
       <div className="wrap">
-        {/* Row 1: Client references */}
+        {/* Row 1: Trusted by */}
         <RevealBlock className="clients-references-row">
-          <h3 className="clients-row-label">Client references</h3>
+          <h3 className="clients-row-label">Trusted by</h3>
           <div className="client-slots-row">
-            {clientsContent.clientPlaceholders.map((item) => (
-              <div key={item.slot} className="client-slot">
-                <p className="client-slot__name">{item.slot}</p>
-                <p className="client-slot__status">{item.status}</p>
+            {clientsContent.clientReferences.map((item) => (
+              <div key={item.id} className="client-reference-item">
+                <div className="client-slot">
+                  <PartnerLogo logoId={item.logoId} name={item.name} />
+                </div>
+                <p className="client-slot__status">{item.sector}</p>
               </div>
             ))}
           </div>

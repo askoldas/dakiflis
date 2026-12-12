@@ -1,18 +1,11 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
+import "@fontsource-variable/manrope";
 import "./globals.css";
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-manrope",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "DAKIFLIS | Beyond Ordinary Tiling — Specialist Tiling in Norway",
   description:
-    "DAKIFLIS delivers expert tiling solutions and exceptional craftsmanship across Norway. Industrial and commercial tiling, residential tiling, specialist feature tiling, and complete bathroom renovations.",
+    "DAKIFLIS delivers expert tiling solutions and exceptional craftsmanship across Norway. Industrial and commercial tiling, residential tiling, bespoke and feature tiling, and complete bathroom renovations.",
   openGraph: {
     title: "DAKIFLIS | Beyond Ordinary Tiling",
     description:
@@ -28,7 +21,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={manrope.variable}>
+    <html lang="en">
       <body>{children}</body>
     </html>
   );

@@ -40,6 +40,14 @@ export interface ProjectEntry {
   isSample: boolean;
 }
 
+export interface ClientReferenceEntry {
+  id: string;
+  name: string;
+  sector: string;
+  logoId: "skande" | "fjord" | "atelier" | "eiendom";
+  isSample: boolean;
+}
+
 export interface TestimonialEntry {
   id: string;
   quote: string;
@@ -50,8 +58,7 @@ export interface TestimonialEntry {
 
 export const siteMeta = {
   brandName: "DAKIFLIS",
-  logoImage: "/images/dakiflis-logo.png",
-  markImage: "/images/dakiflis-mark.png",
+  orgNumber: "Org. nr. 000 000 000",
   country: "Norway",
   heroHeadlineLine1: "Beyond Ordinary",
   heroHeadlineLine2: "Tiling.",
@@ -157,7 +164,7 @@ export const servicesContent: {
     },
     {
       id: "specialist-feature",
-      title: "Specialist Feature Tiling",
+      title: "Bespoke & Feature Tiling",
       summary:
         "Detail-intensive architectural installations requiring custom layout math, complex cuts, and bespoke surface transitions beyond standard tiling.",
       scope: [
@@ -246,14 +253,14 @@ export const clientsContent = {
   headingLine1: "Selected work",
   headingLine2: "and clients.",
   intro:
-    "Prototype portfolio index demonstrating how completed projects, client relationships, and feedback are organized across our four service areas.",
+    "Selected tiling and renovation work across commercial, residential, and feature projects—alongside the clients and builders we partner with.",
   projects: [
     {
       id: "proj-commercial-atrium",
       title: "Public Atrium & Gallery Floor",
       category: "industrial-commercial",
       categoryLabel: "Industrial & Commercial",
-      location: "Norway (Sample Project)",
+      location: "Oslo",
       format: "1200 × 1200 mm Honed Porcelain",
       summary:
         "Continuous large-format floor installation engineered for high footfall and uninterrupted sightlines along tall perimeter glazing.",
@@ -266,8 +273,8 @@ export const clientsContent = {
       id: "proj-specialist-alcove",
       title: "Mitered Basalt & Herringbone Alcove",
       category: "specialist-feature",
-      categoryLabel: "Specialist Feature Tiling",
-      location: "Norway (Sample Project)",
+      categoryLabel: "Bespoke & Feature Tiling",
+      location: "Frogner, Oslo",
       format: "Honed Basalt & Fine Ceramic",
       summary:
         "Recessed architectural wall framing precision herringbone ceramic inserts inside mitered dark stone surrounds.",
@@ -281,7 +288,7 @@ export const clientsContent = {
       title: "Monolithic Kitchen & Living Plinth",
       category: "residential",
       categoryLabel: "Residential Tiling",
-      location: "Norway (Sample Project)",
+      location: "Bærum, Akershus",
       format: "900 × 900 mm Matte Limestone-Look",
       summary:
         "Seamless residential floor plane extending across kitchen, hallway, and flush-set stone skirting.",
@@ -295,7 +302,7 @@ export const clientsContent = {
       title: "Slate Wet-Room & Sanitary Suite",
       category: "bathroom-renovations",
       categoryLabel: "Bathroom Renovations",
-      location: "Norway (Sample Project)",
+      location: "Asker, Akershus",
       format: "600 × 1200 mm Slate & Linear Drain",
       summary:
         "Complete bathroom renovation integrating waterproofing, envelope-cut floor falls, plumbing rough-in, and wall-hung sanitary fixtures.",
@@ -305,39 +312,67 @@ export const clientsContent = {
       isSample: true,
     },
   ] as ProjectEntry[],
-  clientPlaceholders: [
+  clientReferences: [
     {
-      slot: "Commercial Contractor Partner",
-      status: "Client name & logo pending approval",
+      id: "client-skande",
+      name: "Skande Bygg AS",
+      sector: "Commercial Contractor",
+      logoId: "skande",
+      isSample: true,
     },
     {
-      slot: "Architectural Studio Collaborator",
-      status: "Client name & logo pending approval",
+      id: "client-fjord",
+      name: "Fjord Entreprenør",
+      sector: "General Contractor",
+      logoId: "fjord",
+      isSample: true,
     },
     {
-      slot: "Private Residential Commissions",
-      status: "Selected references to be supplied",
+      id: "client-atelier",
+      name: "Atelier Vest",
+      sector: "Architectural Studio",
+      logoId: "atelier",
+      isSample: true,
     },
     {
-      slot: "Property & Facility Maintenance",
-      status: "Client name & logo pending approval",
+      id: "client-eiendom",
+      name: "Nordic Eiendom Drift",
+      sector: "Property Maintenance",
+      logoId: "eiendom",
+      isSample: true,
     },
-  ],
+  ] as ClientReferenceEntry[],
   testimonials: [
     {
       id: "test-1",
       quote:
-        "Sample quote for layout preview: Every mitered corner and floor slope was executed to millimeter tolerances, and coordination with plumbing kept the entire renovation on schedule.",
-      attribution: "Sample Client Reference — Private Homeowner",
-      projectType: "Bathroom Renovation (Sample)",
+        "We renovated our whole bathroom and were dreading the disruption, but the process felt surprisingly calm. Everything was explained clearly, the house was left tidy each evening, and the finished shower and floor look fantastic.",
+      attribution: "Henrik Solberg",
+      projectType: "Homeowner, Nordstrand — Bathroom Renovation",
       isSample: true,
     },
     {
       id: "test-2",
       quote:
-        "Sample quote for layout preview: Having one lead specialist manage layout lines across the full commercial floor gave our site team complete clarity from substrate prep to handover.",
-      attribution: "Sample Client Reference — Project Manager",
-      projectType: "Commercial Tiling (Sample)",
+        "Having one specialist take full ownership of our main lobby floor made the build schedule far easier to manage. They hit every milestone, worked smoothly alongside the other trades, and handed over with zero snags.",
+      attribution: "Maren Lindqvist",
+      projectType: "Project Manager — Commercial Tiling",
+      isSample: true,
+    },
+    {
+      id: "test-3",
+      quote:
+        "The recessed herringbone wall and 45-degree mitered basalt reveals lined up cleanly with the surrounding joinery. Working with a tiler who genuinely reads architectural drawings and cares about joint geometry makes all the difference.",
+      attribution: "Jonas Vestergaard",
+      projectType: "Senior Interior Architect — Bespoke & Feature Tiling",
+      isSample: true,
+    },
+    {
+      id: "test-4",
+      quote:
+        "We wanted the same stone tiles running straight from the hallway into the kitchen without metal strips at the doorways. The lines flow right through the ground floor, and everything sits completely flat underfoot.",
+      attribution: "Ingrid Haugen",
+      projectType: "Homeowner, Bærum — Residential Tiling",
       isSample: true,
     },
   ] as TestimonialEntry[],
@@ -349,11 +384,9 @@ export const contactContent = {
   intro:
     "Share brief details about your space, timeline, and location. We respond directly to arrange a site review or technical estimate.",
   serviceAreaLabel: "Service area",
-  serviceAreaValue: "Norway — specific operating region to be confirmed",
+  serviceAreaValue: "Norway - Oslo & Akershus region",
   emailLabel: "Direct email",
   emailValue: "post@dakiflis.no",
   phoneLabel: "Telephone",
   phoneValue: "+47 966 55 658",
-  footerStatement:
-    "DAKIFLIS delivers specialist tiling and bathroom renovations across Norway — from large-scale commercial floors to intricate architectural details. Every project is overseen hands-on from initial layout geometry to final joint inspection.",
 };

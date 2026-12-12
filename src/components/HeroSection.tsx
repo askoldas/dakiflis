@@ -1,4 +1,23 @@
-import { siteMeta } from "@/data/siteContent";
+import { servicesContent, siteMeta } from "@/data/siteContent";
+
+const DISCIPLINE_LINKS = [
+  {
+    id: "service-commercial-heading",
+    title: servicesContent.items[0].title,
+  },
+  {
+    id: "service-residential-heading",
+    title: servicesContent.items[1].title,
+  },
+  {
+    id: "service-specialist-heading",
+    title: servicesContent.items[2].title,
+  },
+  {
+    id: "service-bathroom-heading",
+    title: servicesContent.items[3].title,
+  },
+];
 
 export function HeroSection() {
   return (
@@ -39,6 +58,20 @@ export function HeroSection() {
             </a>
           </div>
         </div>
+      </div>
+
+      <div className="wrap hero__meta-row hero__fade">
+        <nav className="hero__discipline-bar" aria-label="Service disciplines">
+          {DISCIPLINE_LINKS.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className="hero__discipline-link"
+            >
+              {item.title}
+            </a>
+          ))}
+        </nav>
       </div>
 
       <div className="wrap hero__media-wrap">

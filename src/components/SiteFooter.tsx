@@ -1,10 +1,12 @@
-import { siteMeta } from "@/data/siteContent";
+import { contactContent, siteMeta } from "@/data/siteContent";
 import { DakiflisLogo } from "@/components/DakiflisLogo";
 
 export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="wrap">
+        <p className="site-footer__note">{contactContent.footerStatement}</p>
+
         <div className="site-footer__stage">
           <a
             href="#top"
@@ -24,12 +26,9 @@ export function SiteFooter() {
         </div>
 
         <div className="site-footer__bottom">
-          <div className="site-footer__legal">
-            <p className="site-footer__copyright">
-              © 2026 {siteMeta.brandName}. All rights reserved.
-            </p>
-            <span className="site-footer__org">{siteMeta.orgNumber}</span>
-          </div>
+          <p className="site-footer__copyright">
+            © 2026 {siteMeta.brandName}. All rights reserved.
+          </p>
 
           <p className="site-footer__credit">
             Website by{" "}

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { siteMeta } from "@/data/siteContent";
+import { DakiflisLogo } from "@/components/DakiflisLogo";
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -25,13 +26,7 @@ export function SiteHeader() {
           className="site-header__logo"
           aria-label={`${siteMeta.brandName} — return to top`}
         >
-          <img
-            src={siteMeta.logoImage}
-            alt={siteMeta.brandName}
-            width={1024}
-            height={240}
-            className="site-header__logo-img"
-          />
+          <DakiflisLogo className="site-header__logo-svg" />
         </a>
 
         <nav className="site-header__nav" aria-label="Primary navigation">
@@ -68,13 +63,7 @@ export function SiteHeader() {
               aria-label={`${siteMeta.brandName} — return to top`}
               onClick={() => setMenuOpen(false)}
             >
-              <img
-                src={siteMeta.logoImage}
-                alt={siteMeta.brandName}
-                width={1024}
-                height={240}
-                className="site-header__logo-img site-header__logo-img--inverted"
-              />
+              <DakiflisLogo className="site-header__logo-svg site-header__logo-svg--inverted" />
             </a>
             <button
               type="button"
@@ -100,7 +89,8 @@ export function SiteHeader() {
           </ul>
 
           <p className="type-small" style={{ color: "var(--dark-muted)" }}>
-            Specialist tiling &amp; bathroom renovations across Norway.
+            Specialist tiling &amp; bathroom renovations across Oslo &amp;
+            Akershus.
           </p>
         </div>
       )}

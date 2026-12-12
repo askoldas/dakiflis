@@ -1,26 +1,17 @@
-import { contactContent, siteMeta } from "@/data/siteContent";
+import { siteMeta } from "@/data/siteContent";
+import { DakiflisLogo } from "@/components/DakiflisLogo";
 
 export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="wrap">
-        <p className="site-footer__note">{contactContent.footerStatement}</p>
-
         <div className="site-footer__stage">
           <a
             href="#top"
             className="site-footer__wordmark"
             aria-label={`${siteMeta.brandName} — return to top of page`}
           >
-            <img
-              src={siteMeta.logoImage}
-              alt={siteMeta.brandName}
-              width={1024}
-              height={240}
-              className="site-footer__logo-img"
-              loading="lazy"
-              decoding="async"
-            />
+            <DakiflisLogo className="site-footer__logo-svg" />
           </a>
 
           <nav className="site-footer__links" aria-label="Footer navigation">
@@ -33,9 +24,13 @@ export function SiteFooter() {
         </div>
 
         <div className="site-footer__bottom">
-          <p className="site-footer__copyright">
-            © 2026 {siteMeta.brandName}. All rights reserved.
-          </p>
+          <div className="site-footer__legal">
+            <p className="site-footer__copyright">
+              © 2026 {siteMeta.brandName}. All rights reserved.
+            </p>
+            <span className="site-footer__org">{siteMeta.orgNumber}</span>
+          </div>
+
           <p className="site-footer__credit">
             Website by{" "}
             <a
@@ -47,8 +42,9 @@ export function SiteFooter() {
               askold.me
             </a>
           </p>
+
           <a href="#top" className="site-footer__top-link">
-            Back to top
+            Back to top ↑
           </a>
         </div>
       </div>

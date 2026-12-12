@@ -18,14 +18,14 @@ function GeometryDiagram({
         role="img"
         aria-label="Herringbone 45-degree axial tile layout diagram"
       >
-        <g fill="none" stroke="#FAFAFA" strokeWidth="1.5">
+        <g fill="none" stroke="#F4F4F3" strokeWidth="1.5">
           <rect x="20" y="20" width="200" height="200" stroke="#525250" />
-          <path d="M40 120 L80 80 L100 100 L60 140 Z" fill="#161616" />
-          <path d="M80 80 L120 120 L100 140 L60 100 Z" fill="#262626" />
-          <path d="M100 100 L140 60 L160 80 L120 120 Z" fill="#161616" />
-          <path d="M140 60 L180 100 L160 120 L120 80 Z" fill="#262626" />
-          <path d="M80 160 L120 120 L140 140 L100 180 Z" fill="#161616" />
-          <path d="M120 120 L160 160 L140 180 L100 140 Z" fill="#262626" />
+          <path d="M40 120 L80 80 L100 100 L60 140 Z" fill="#1E1E1D" />
+          <path d="M80 80 L120 120 L100 140 L60 100 Z" fill="#2A2A28" />
+          <path d="M100 100 L140 60 L160 80 L120 120 Z" fill="#1E1E1D" />
+          <path d="M140 60 L180 100 L160 120 L120 80 Z" fill="#2A2A28" />
+          <path d="M80 160 L120 120 L140 140 L100 180 Z" fill="#1E1E1D" />
+          <path d="M120 120 L160 160 L140 180 L100 140 Z" fill="#2A2A28" />
           <line x1="120" y1="20" x2="120" y2="220" stroke="#737373" strokeDasharray="4 4" />
         </g>
       </svg>
@@ -41,10 +41,10 @@ function GeometryDiagram({
         role="img"
         aria-label="45-degree mitered corner stone joint diagram"
       >
-        <g fill="none" stroke="#FAFAFA" strokeWidth="1.5">
-          <polygon points="36,48 168,48 192,72 60,72" fill="#262626" />
-          <polygon points="168,48 192,72 192,204 168,180" fill="#161616" />
-          <line x1="168" y1="48" x2="192" y2="72" stroke="#FAFAFA" strokeWidth="2.5" />
+        <g fill="none" stroke="#F4F4F3" strokeWidth="1.5">
+          <polygon points="36,48 168,48 192,72 60,72" fill="#2A2A28" />
+          <polygon points="168,48 192,72 192,204 168,180" fill="#1E1E1D" />
+          <line x1="168" y1="48" x2="192" y2="72" stroke="#F4F4F3" strokeWidth="2.5" />
           <polygon points="36,72 168,72 168,204 36,204" stroke="#525250" />
           <line x1="36" y1="138" x2="168" y2="138" stroke="#525250" />
           <line x1="192" y1="138" x2="168" y2="120" stroke="#525250" />
@@ -62,7 +62,7 @@ function GeometryDiagram({
         role="img"
         aria-label="Calibrated mosaic sheet stagger and radius diagram"
       >
-        <g fill="none" stroke="#FAFAFA" strokeWidth="1.25">
+        <g fill="none" stroke="#F4F4F3" strokeWidth="1.25">
           {Array.from({ length: 6 }).map((_, row) =>
             Array.from({ length: 6 }).map((__, col) => {
               const x = 36 + col * 28 + (row % 2 === 1 ? 6 : 0);
@@ -74,7 +74,7 @@ function GeometryDiagram({
                   y={y}
                   width="22"
                   height="22"
-                  fill={(row + col) % 2 === 0 ? "#1F1F1F" : "#121212"}
+                  fill={(row + col) % 2 === 0 ? "#242422" : "#161615"}
                 />
               );
             })
@@ -93,9 +93,9 @@ function GeometryDiagram({
       role="img"
       aria-label="Large-format rectified slab layout diagram"
     >
-      <g fill="none" stroke="#FAFAFA" strokeWidth="1.5">
-        <rect x="28" y="28" width="92" height="184" fill="#161616" />
-        <rect x="120" y="28" width="92" height="184" fill="#202020" />
+      <g fill="none" stroke="#F4F4F3" strokeWidth="1.5">
+        <rect x="28" y="28" width="92" height="184" fill="#1E1E1D" />
+        <rect x="120" y="28" width="92" height="184" fill="#262624" />
         <line x1="28" y1="120" x2="212" y2="120" stroke="#525250" />
         <path d="M55 48 C78 88, 92 140, 120 165" stroke="#737373" />
         <path d="M185 48 C162 88, 148 140, 120 165" stroke="#737373" />
@@ -114,10 +114,27 @@ export function ServicesSection() {
   const specialist = servicesContent.items[2];
   const bathroom = servicesContent.items[3];
 
-  const activeTechnique =
-    servicesContent.featureTechniques.find(
-      (tech) => tech.id === activeTechniqueId
-    ) ?? servicesContent.featureTechniques[0];
+  const techniques = servicesContent.featureTechniques;
+  const activeIndex = Math.max(
+    0,
+    techniques.findIndex((tech) => tech.id === activeTechniqueId)
+  );
+  const activeTechnique = techniques[activeIndex] ?? techniques[0];
+
+  const handleTabKeyDown = (
+    event: React.KeyboardEvent<HTMLButtonElement>,
+    index: number
+  ) => {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      const next = techniques[(index + 1) % techniques.length];
+      setActiveTechniqueId(next.id);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      const prev = techniques[(index - 1 + techniques.length) % techniques.length];
+      setActiveTechniqueId(prev.id);
+    }
+  };
 
   return (
     <section id="services" className="services" aria-labelledby="services-heading">
@@ -198,7 +215,7 @@ export function ServicesSection() {
         </figure>
       </article>
 
-      {/* 3. Specialist Feature Tiling — Distinctive Visual & Interactive Moment */}
+      {/* 3. Bespoke & Feature Tiling — Distinctive Visual & Interactive Moment */}
       <article
         className="feature-showcase"
         aria-labelledby="service-specialist-heading"
@@ -228,16 +245,20 @@ export function ServicesSection() {
             <div
               className="technique-tabs"
               role="tablist"
-              aria-label="Specialist tiling detailing methods"
+              aria-label="Bespoke tiling detailing methods"
             >
-              {servicesContent.featureTechniques.map((tech) => (
+              {techniques.map((tech, index) => (
                 <button
                   key={tech.id}
+                  id={`technique-tab-${tech.id}`}
                   type="button"
                   role="tab"
                   aria-selected={tech.id === activeTechnique.id}
+                  aria-controls={`technique-panel-${tech.id}`}
+                  tabIndex={tech.id === activeTechnique.id ? 0 : -1}
                   className="technique-tab"
                   onClick={() => setActiveTechniqueId(tech.id)}
+                  onKeyDown={(e) => handleTabKeyDown(e, index)}
                 >
                   {tech.label}
                 </button>
@@ -245,9 +266,11 @@ export function ServicesSection() {
             </div>
 
             <div
+              id={`technique-panel-${activeTechnique.id}`}
               className="technique-panel"
               role="tabpanel"
-              aria-label={activeTechnique.label}
+              aria-labelledby={`technique-tab-${activeTechnique.id}`}
+              tabIndex={0}
             >
               <div className="technique-panel__info">
                 <h4 className="technique-panel__title">

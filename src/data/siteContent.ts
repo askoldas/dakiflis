@@ -58,8 +58,7 @@ export interface TestimonialEntry {
 
 export const siteMeta = {
   brandName: "DAKIFLIS",
-  logoImage: "/images/dakiflis-logo.png",
-  markImage: "/images/dakiflis-mark.png",
+  orgNumber: "Org. nr. 000 000 000",
   country: "Norway",
   heroHeadlineLine1: "Beyond Ordinary",
   heroHeadlineLine2: "Tiling.",
@@ -390,6 +389,4 @@ export const contactContent = {
   emailValue: "post@dakiflis.no",
   phoneLabel: "Telephone",
   phoneValue: "+47 966 55 658",
-  footerStatement:
-    "DAKIFLIS delivers specialist tiling and bathroom renovations across Norway — from large-scale commercial floors to intricate architectural details. Every project is overseen hands-on from initial layout geometry to final joint inspection.",
 };

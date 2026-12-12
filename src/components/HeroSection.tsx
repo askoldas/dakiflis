@@ -1,27 +1,4 @@
-import { servicesContent, siteMeta } from "@/data/siteContent";
-
-const DISCIPLINE_LINKS = [
-  {
-    id: "service-commercial-heading",
-    title: servicesContent.items[0].title,
-    note: "Large-format & public spaces",
-  },
-  {
-    id: "service-residential-heading",
-    title: servicesContent.items[1].title,
-    note: "Living spaces & private homes",
-  },
-  {
-    id: "service-specialist-heading",
-    title: servicesContent.items[2].title,
-    note: "Miters, mosaics & feature walls",
-  },
-  {
-    id: "service-bathroom-heading",
-    title: servicesContent.items[3].title,
-    note: "Wet-rooms, plumbing & sanitary",
-  },
-];
+import { siteMeta } from "@/data/siteContent";
 
 export function HeroSection() {
   return (
@@ -64,29 +41,13 @@ export function HeroSection() {
         </div>
       </div>
 
-      <div className="hero__bottom-band">
-        <nav
-          className="hero__disciplines hero__fade"
-          aria-label="Service disciplines"
-        >
-          {DISCIPLINE_LINKS.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              className="hero__discipline-tile"
-            >
-              <span className="hero__discipline-title">{item.title}</span>
-              <span className="hero__discipline-note">{item.note}</span>
-            </a>
-          ))}
-        </nav>
-
+      <div className="wrap hero__media-wrap">
         <figure className="hero__media-col hero__media-reveal" style={{ margin: 0 }}>
           <img
             src={siteMeta.heroImage}
             alt={siteMeta.heroImageAlt}
             width={1920}
-            height={1200}
+            height={1080}
             fetchPriority="high"
             decoding="async"
           />

@@ -154,11 +154,14 @@ function PartnerLogo({
   );
 }
 
+const padIndex = (n: number) => String(n).padStart(2, "0");
+
 export function ClientsSection() {
   const [activeFilter, setActiveFilter] = useState<FilterOption>("all");
   const trackRef = useRef<HTMLDivElement>(null);
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(true);
+  const [currentSlide, setCurrentSlide] = useState(1);
   const [feedbackIndex, setFeedbackIndex] = useState(0);
 
   const visibleProjects =
@@ -174,18 +177,38 @@ export function ClientsSection() {
   const updateScrollBounds = useCallback(() => {
     const track = trackRef.current;
     if (!track) return;
+
     const tolerance = 4;
     setCanScrollPrev(track.scrollLeft > tolerance);
     setCanScrollNext(
       track.scrollLeft + track.clientWidth < track.scrollWidth - tolerance
     );
-  }, []);
+
+    const firstCard = track.querySelector<HTMLElement>(".project-card");
+    if (firstCard && visibleProjects.length > 0) {
+      const computedGap = parseFloat(getComputedStyle(track).columnGap || "24");
+      const step = firstCard.offsetWidth + computedGap;
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+
+      if (maxScroll > 0 && track.scrollLeft >= maxScroll - tolerance) {
+        setCurrentSlide(visibleProjects.length);
+      } else {
+        const index = Math.round(track.scrollLeft / step) + 1;
+        setCurrentSlide(
+          Math.min(visibleProjects.length, Math.max(1, index))
+        );
+      }
+    } else {
+      setCurrentSlide(1);
+    }
+  }, [visibleProjects.length]);
 
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
 
     track.scrollTo({ left: 0, behavior: "auto" });
+    setCurrentSlide(1);
     const raf = requestAnimationFrame(updateScrollBounds);
 
     const resizeObserver = new ResizeObserver(() => {
@@ -274,6 +297,9 @@ export function ClientsSection() {
             role="group"
             aria-label="Browse selected projects"
           >
+            <span className="carousel-counter" aria-live="polite">
+              {padIndex(currentSlide)} / {padIndex(visibleProjects.length)}
+            </span>
             <button
               type="button"
               className="carousel-arrow"
@@ -357,16 +383,16 @@ export function ClientsSection() {
       </div>
 
       <div className="wrap">
-        {/* Row 1: Trusted by */}
+        {/* Row 1: Trusted by (minimalist hairline-divided monochrome strip) */}
         <RevealBlock className="clients-references-row">
           <h3 className="clients-row-label">Trusted by</h3>
-          <div className="client-slots-row">
+          <div className="client-strip">
             {clientsContent.clientReferences.map((item) => (
-              <div key={item.id} className="client-reference-item">
-                <div className="client-slot">
+              <div key={item.id} className="client-strip__item">
+                <div className="client-strip__logo">
                   <PartnerLogo logoId={item.logoId} name={item.name} />
                 </div>
-                <p className="client-slot__status">{item.sector}</p>
+                <p className="client-strip__sector">{item.sector}</p>
               </div>
             ))}
           </div>
@@ -379,7 +405,7 @@ export function ClientsSection() {
 
             <div className="feedback-controls">
               <span className="feedback-counter" aria-live="polite">
-                {feedbackIndex + 1} / {testimonials.length}
+                {padIndex(feedbackIndex + 1)} / {padIndex(testimonials.length)}
               </span>
               <button
                 type="button"

@@ -325,15 +325,15 @@ export const dictionaries: Record<Locale, SiteDictionary> = {
           anchorId: "service-bathroom-heading",
           title: "Baderomsrenovering",
           summary:
-            "Komplett fornyelse av bad fra A til Å, der våtromsmembran, flislegging, rørleggerarbeid og sanitærinstallasjon samkjøres sømløst.",
+            "Fagmessig fornyelse av bad og våtrom — fra underlagsarbeid, avretting og membran til flislegging og presise avslutninger.",
           scope: [
             "Totalrenovering av bad og våtrom",
             "Godkjent membran og fallbygging",
-            "Rørleggerarbeid og sanitærutstyr",
+            "Elastiske fuger og detaljavslutning",
             "Innebygde nisjer og designsluk",
           ],
           positioning:
-            "Én sammenhengende leveranse fra riving og røropplegg til dokumentert membran, flissetting og ferdig montert baderomsutstyr.",
+            "Utført i ryddig samspill med rørlegger og elektriker, fra riving og fallbygging til tett membran, flissetting og ferdig fuge.",
           image: "/images/service-bathroom.jpg",
           imageAlt:
             "Minimalistisk nordisk våtromsbad med gulv-til-tak steinfliser, innfelt nisje og linjesluk",
@@ -348,7 +348,7 @@ export const dictionaries: Record<Locale, SiteDictionary> = {
           title: "Aksesymmetri på tvers av vegger og gulv",
           description:
             "Senterlinjekalibrering sikrer balanserte, hele kutt mot yttervegger, nisjer og terskler med lik fugebredde over hele flaten.",
-          jointTolerance: "1,5 mm kalibrert fuge",
+          jointTolerance: "2 mm kalibrert fuge",
           substrateNote: "Laseroppmålt referanseakse før liming",
           application: "Fondvegger, inngangspartier, dusjsoner",
           patternType: "herringbone",
@@ -359,7 +359,7 @@ export const dictionaries: Record<Locale, SiteDictionary> = {
           title: "Sømløse steinhjørner uten metallister",
           description:
             "Våtkappede og diamantslipte 45-graders gjæringer limt med fargetilpasset epoxy gir rene, monolittiske hjørner rundt nisjer, benker og vindussmyg.",
-          jointTolerance: "0,8 mm epoxyfuget hjørne",
+          jointTolerance: "1,0 – 1,5 mm epoxyfuget hjørne",
           substrateNote: "Avstivet hjørneforsterkning og full limdekning",
           application: "Dusjnisjer, vindussmyg, arkitektoniske sokler",
           patternType: "mitered",
@@ -381,7 +381,7 @@ export const dictionaries: Record<Locale, SiteDictionary> = {
           title: "Sammenhengende flater med færrest mulig brudd",
           description:
             "Overdimensjonerte porcellanato- og steinplater opptil 1200 × 2400 mm dobbeltlimes og nivelleres mekanisk for 100 % kontakt på høye vegger.",
-          jointTolerance: "1,5 mm rektifisert fuge",
+          jointTolerance: "2 mm rektifisert fuge",
           substrateNote: "Full limdekning og vakuumløft ved montering",
           application: "Takhøye vestibyler, peisvegger, helflisede bad",
           patternType: "bookmatched",
@@ -457,7 +457,7 @@ export const dictionaries: Record<Locale, SiteDictionary> = {
           location: "Asker, Akershus",
           format: "600 × 1200 mm skifer og linjesluk",
           summary:
-            "Komplett baderomsrenovering med fuktsikring, diagonalkuttet dusjfall, rørarbeid og vegghengt sanitærutstyr.",
+            "Komplett flis- og våtromsarbeid med fuktsikring, diagonalkuttet dusjfall, innfelte nisjer og fluktet sluktilpasning.",
           image: "/images/service-bathroom.jpg",
           imageAlt:
             "Monokromt våtromsbad i skifer med innfelt nisje og linjesluk",
@@ -722,15 +722,15 @@ export const dictionaries: Record<Locale, SiteDictionary> = {
           anchorId: "service-bathroom-heading",
           title: "Bathroom Renovations",
           summary:
-            "Complete end-to-end bathroom transformations uniting wet-room waterproofing, tiling, plumbing, and sanitary installation under coordinated execution.",
+            "Specialist bathroom and wet-room renovations — uniting substrate preparation, waterproofing membranes, floor falls, and precision tiling.",
           scope: [
             "Full bathroom & wet-room renovations",
             "Certified membrane & slope construction",
-            "Plumbing & sanitary fixture installation",
-            "Recessed niches, linear drains & finishing",
+            "Silicone sealing & precision finishing",
+            "Recessed niches & linear drains",
           ],
           positioning:
-            "One cohesive sequence from demolition and plumbing rough-in through membrane testing, stone setting, and final fixture commissioning.",
+            "Delivered in smooth coordination with licensed plumbers and electricians, from strip-out and membrane work through tile setting and final sealing.",
           image: "/images/service-bathroom.jpg",
           imageAlt:
             "Minimalist Nordic wet-room bathroom with floor-to-ceiling matte stone tiles, recessed niche, and linear floor drain",
@@ -745,7 +745,7 @@ export const dictionaries: Record<Locale, SiteDictionary> = {
           title: "Axial symmetry across walls and floors",
           description:
             "Center-line calibration ensures full, balanced cuts at perimeter walls, niches, and thresholds with uniform joint width throughout.",
-          jointTolerance: "1.5 mm calibrated joint",
+          jointTolerance: "2 mm calibrated joint",
           substrateNote: "Laser-mapped reference axis prior to adhesive bed",
           application: "Feature walls, entry galleries, wet-room focal zones",
           patternType: "herringbone",
@@ -756,7 +756,7 @@ export const dictionaries: Record<Locale, SiteDictionary> = {
           title: "Seamless stone-like corners without metal trim",
           description:
             "Wet-cut and diamond-honed 45-degree miters bonded with color-matched resin create monolithic corners around niches, benches, and window reveals.",
-          jointTolerance: "0.8 mm resin-filled arris",
+          jointTolerance: "1.0 – 1.5 mm resin-filled arris",
           substrateNote: "Rigid corner reinforcement and back-buttered edges",
           application: "Shower niches, window jambs, architectural plinths",
           patternType: "mitered",
@@ -778,7 +778,7 @@ export const dictionaries: Record<Locale, SiteDictionary> = {
           title: "Continuous planes with minimal interruption",
           description:
             "Oversized porcelain and stone slabs up to 1200 × 2400 mm are mechanically leveled and back-buttered for full-contact adhesion across tall walls.",
-          jointTolerance: "1.5 mm rectified seam",
+          jointTolerance: "2 mm rectified seam",
           substrateNote: "100% solid-bed notched coverage and vacuum handling",
           application: "Double-height lobbies, fireplace walls, monolithic bathrooms",
           patternType: "bookmatched",
@@ -848,13 +848,13 @@ export const dictionaries: Record<Locale, SiteDictionary> = {
         },
         {
           id: "proj-bathroom-wetroom",
-          title: "Slate Wet-Room & Sanitary Suite",
+          title: "Slate Wet-Room & Linear Drain",
           category: "bathroom-renovations",
           categoryLabel: "Bathroom Renovations",
           location: "Asker, Akershus",
           format: "600 × 1200 mm Slate & Linear Drain",
           summary:
-            "Complete bathroom renovation integrating waterproofing, envelope-cut floor falls, plumbing rough-in, and wall-hung sanitary fixtures.",
+            "Complete bathroom tiling and waterproofing integrating membrane sealing, envelope-cut shower falls, recessed niches, and flush drain framing.",
           image: "/images/service-bathroom.jpg",
           imageAlt:
             "Monochrome slate wet-room bathroom with recessed niche and flush floor drain",

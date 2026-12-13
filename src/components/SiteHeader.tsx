@@ -39,7 +39,7 @@ export function SiteHeader({ locale, siteMeta }: SiteHeaderProps) {
             className="site-header__logo"
             aria-label={siteMeta.returnToTopLabel}
           >
-            <DakiflisLogo className="site-header__logo-svg" />
+            <DakiflisLogo className="site-header__logo-svg" priority />
           </a>
 
           <div className="site-header__right">
@@ -112,7 +112,7 @@ export function SiteHeader({ locale, siteMeta }: SiteHeaderProps) {
               aria-label={siteMeta.returnToTopLabel}
               onClick={() => setMenuOpen(false)}
             >
-              <DakiflisLogo className="site-header__logo-svg site-header__logo-svg--inverted" />
+              <DakiflisLogo inverted className="site-header__logo-svg" />
             </a>
             <button
               type="button"

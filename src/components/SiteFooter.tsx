@@ -18,7 +18,7 @@ export function SiteFooter({ siteMeta, footerContent }: SiteFooterProps) {
             className="site-footer__wordmark"
             aria-label={siteMeta.returnToTopLabel}
           >
-            <DakiflisLogo className="site-footer__logo-svg" />
+            <DakiflisLogo inverted className="site-footer__logo-svg" />
           </a>
 
           <nav

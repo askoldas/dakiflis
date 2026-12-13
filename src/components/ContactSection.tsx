@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { contactContent } from "@/data/siteContent";
+import { SiteDictionary } from "@/data/siteContent";
 
 interface FieldErrors {
   name?: string;
@@ -9,39 +9,47 @@ interface FieldErrors {
   message?: string;
 }
 
-export function ContactSection() {
+interface ContactSectionProps {
+  contactContent: SiteDictionary["contactContent"];
+  projectTypes: string[];
+}
+
+export function ContactSection({
+  contactContent,
+  projectTypes,
+}: ContactSectionProps) {
   const [name, setName] = useState("");
   const [contactInfo, setContactInfo] = useState("");
-  const [serviceType, setServiceType] = useState("Industrial & Commercial Tiling");
+  const [serviceType, setServiceType] = useState(projectTypes[0] ?? "");
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedName, setSubmittedName] = useState<string | null>(null);
   const [submittedService, setSubmittedService] = useState<string | null>(null);
 
+  const { form } = contactContent;
+
   const validate = (): FieldErrors => {
     const nextErrors: FieldErrors = {};
     if (!name.trim()) {
-      nextErrors.name = "Please enter your name or company name.";
+      nextErrors.name = form.errors.nameRequired;
     }
     const trimmedContact = contactInfo.trim();
     if (!trimmedContact) {
-      nextErrors.contactInfo = "Please provide an email address or phone number.";
+      nextErrors.contactInfo = form.errors.contactRequired;
     } else if (
       trimmedContact.includes("@") &&
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedContact)
     ) {
-      nextErrors.contactInfo = "Please enter a valid email address.";
+      nextErrors.contactInfo = form.errors.emailInvalid;
     } else if (
       !trimmedContact.includes("@") &&
       trimmedContact.replace(/[^\d]/g, "").length < 8
     ) {
-      nextErrors.contactInfo =
-        "Please enter a valid phone number (at least 8 digits) or email address.";
+      nextErrors.contactInfo = form.errors.contactInvalid;
     }
     if (message.trim().length < 10) {
-      nextErrors.message =
-        "Please share a short outline of your project (at least 10 characters).";
+      nextErrors.message = form.errors.outlineTooShort;
     }
     return nextErrors;
   };
@@ -132,16 +140,17 @@ export function ContactSection() {
           <form className="contact-form" onSubmit={handleSubmit} noValidate>
             <div className="contact-form__row">
               <div className="field-group">
-                <label htmlFor="enquiry-name">Your name</label>
+                <label htmlFor="enquiry-name">{form.nameLabel}</label>
                 <input
                   id="enquiry-name"
                   name="name"
                   type="text"
+                  autoComplete="name"
                   required
                   aria-invalid={Boolean(errors.name)}
                   aria-describedby={errors.name ? "enquiry-name-error" : undefined}
                   className="field-input"
-                  placeholder="Full name or company"
+                  placeholder={form.namePlaceholder}
                   value={name}
                   onChange={(e) => {
                     setName(e.target.value);
@@ -156,7 +165,7 @@ export function ContactSection() {
               </div>
 
               <div className="field-group">
-                <label htmlFor="enquiry-contact">Email or telephone</label>
+                <label htmlFor="enquiry-contact">{form.contactLabel}</label>
                 <input
                   id="enquiry-contact"
                   name="contactInfo"
@@ -167,7 +176,7 @@ export function ContactSection() {
                     errors.contactInfo ? "enquiry-contact-error" : undefined
                   }
                   className="field-input"
-                  placeholder="name@domain.no or +47 ..."
+                  placeholder={form.contactPlaceholder}
                   value={contactInfo}
                   onChange={(e) => {
                     setContactInfo(e.target.value);
@@ -187,7 +196,7 @@ export function ContactSection() {
             </div>
 
             <div className="field-group">
-              <label htmlFor="enquiry-service">Project Type</label>
+              <label htmlFor="enquiry-service">{form.projectTypeLabel}</label>
               <select
                 id="enquiry-service"
                 name="serviceType"
@@ -195,21 +204,16 @@ export function ContactSection() {
                 value={serviceType}
                 onChange={(e) => setServiceType(e.target.value)}
               >
-                <option value="Industrial & Commercial Tiling">
-                  Industrial &amp; Commercial Tiling
-                </option>
-                <option value="Residential Tiling">Residential Tiling</option>
-                <option value="Bespoke & Feature Tiling">
-                  Bespoke &amp; Feature Tiling
-                </option>
-                <option value="Bathroom Renovations">
-                  Bathroom Renovations
-                </option>
+                {projectTypes.map((typeTitle) => (
+                  <option key={typeTitle} value={typeTitle}>
+                    {typeTitle}
+                  </option>
+                ))}
               </select>
             </div>
 
             <div className="field-group">
-              <label htmlFor="enquiry-message">Project outline</label>
+              <label htmlFor="enquiry-message">{form.outlineLabel}</label>
               <textarea
                 id="enquiry-message"
                 name="message"
@@ -219,7 +223,7 @@ export function ContactSection() {
                   errors.message ? "enquiry-message-error" : undefined
                 }
                 className="field-input"
-                placeholder="Location in Oslo & Akershus, approximate area or room count, preferred timeline..."
+                placeholder={form.outlinePlaceholder}
                 value={message}
                 onChange={(e) => {
                   setMessage(e.target.value);
@@ -244,22 +248,20 @@ export function ContactSection() {
                 disabled={isSubmitting}
                 aria-busy={isSubmitting}
               >
-                {isSubmitting ? "Sending enquiry…" : "Send project enquiry"}
+                {isSubmitting ? form.submittingLabel : form.submitLabel}
               </button>
             </div>
 
             {submittedName && (
               <div className="form-feedback" role="status" aria-live="polite">
-                Thank you, {submittedName}. Your enquiry regarding{" "}
-                {submittedService} has been received — we will respond shortly
-                via email or phone to discuss your project.
+                {form.confirmationPrefix} {submittedName}
+                {form.confirmationMiddle} {submittedService}{" "}
+                {form.confirmationSuffix}
               </div>
             )}
           </form>
 
-          <p className="contact-privacy">
-            Your details are used solely to respond to your project enquiry.
-          </p>
+          <p className="contact-privacy">{form.privacyNotice}</p>
         </div>
       </div>
     </section>

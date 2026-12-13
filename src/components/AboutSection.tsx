@@ -1,7 +1,11 @@
-import { aboutContent } from "@/data/siteContent";
+import { SiteDictionary } from "@/data/siteContent";
 import { RevealBlock } from "@/components/RevealBlock";
 
-export function AboutSection() {
+interface AboutSectionProps {
+  aboutContent: SiteDictionary["aboutContent"];
+}
+
+export function AboutSection({ aboutContent }: AboutSectionProps) {
   return (
     <section id="about" className="about" aria-labelledby="about-heading">
       <div className="wrap about__grid">

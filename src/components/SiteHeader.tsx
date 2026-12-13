@@ -1,10 +1,16 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
-import { siteMeta } from "@/data/siteContent";
+import { Locale, SiteDictionary } from "@/data/siteContent";
 import { DakiflisLogo } from "@/components/DakiflisLogo";
 
-export function SiteHeader() {
+interface SiteHeaderProps {
+  locale: Locale;
+  siteMeta: SiteDictionary["siteMeta"];
+}
+
+export function SiteHeader({ locale, siteMeta }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -31,28 +37,63 @@ export function SiteHeader() {
           <a
             href="#top"
             className="site-header__logo"
-            aria-label={`${siteMeta.brandName} — return to top`}
+            aria-label={siteMeta.returnToTopLabel}
           >
             <DakiflisLogo className="site-header__logo-svg" />
           </a>
 
-          <nav className="site-header__nav" aria-label="Primary navigation">
-            {siteMeta.navigation.map((item) => (
-              <a key={item.href} href={item.href} className="site-header__link">
-                {item.label}
-              </a>
-            ))}
-          </nav>
+          <div className="site-header__right">
+            <nav
+              className="site-header__nav"
+              aria-label={siteMeta.primaryNavLabel}
+            >
+              {siteMeta.navigation.map((item) => (
+                <a key={item.href} href={item.href} className="site-header__link">
+                  {item.label}
+                </a>
+              ))}
+            </nav>
 
-          <button
-            type="button"
-            className="site-header__menu-btn"
-            aria-expanded={menuOpen}
-            aria-controls="mobile-navigation-drawer"
-            onClick={() => setMenuOpen(true)}
-          >
-            Menu
-          </button>
+            <div
+              className="lang-switcher"
+              role="navigation"
+              aria-label={siteMeta.languageSwitcherLabel}
+            >
+              <Link
+                href="/"
+                hrefLang="nb"
+                aria-current={locale === "no" ? "page" : undefined}
+                className={`lang-switcher__link${
+                  locale === "no" ? " is-active" : ""
+                }`}
+              >
+                NO
+              </Link>
+              <span className="lang-switcher__sep" aria-hidden="true">
+                /
+              </span>
+              <Link
+                href="/en"
+                hrefLang="en"
+                aria-current={locale === "en" ? "page" : undefined}
+                className={`lang-switcher__link${
+                  locale === "en" ? " is-active" : ""
+                }`}
+              >
+                EN
+              </Link>
+            </div>
+
+            <button
+              type="button"
+              className="site-header__menu-btn"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-navigation-drawer"
+              onClick={() => setMenuOpen(true)}
+            >
+              {siteMeta.menuLabel}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -62,13 +103,13 @@ export function SiteHeader() {
           className="mobile-drawer"
           role="dialog"
           aria-modal="true"
-          aria-label="Mobile navigation"
+          aria-label={siteMeta.mobileNavLabel}
         >
           <div className="mobile-drawer__top">
             <a
               href="#top"
               className="site-header__logo"
-              aria-label={`${siteMeta.brandName} — return to top`}
+              aria-label={siteMeta.returnToTopLabel}
               onClick={() => setMenuOpen(false)}
             >
               <DakiflisLogo className="site-header__logo-svg site-header__logo-svg--inverted" />
@@ -78,11 +119,14 @@ export function SiteHeader() {
               className="mobile-drawer__close"
               onClick={() => setMenuOpen(false)}
             >
-              Close
+              {siteMeta.closeLabel}
             </button>
           </div>
 
-          <nav className="mobile-drawer__body" aria-label="Mobile sections">
+          <nav
+            className="mobile-drawer__body"
+            aria-label={siteMeta.mobileSectionsLabel}
+          >
             <ul className="mobile-drawer__links">
               {siteMeta.navigation.map((item) => (
                 <li key={item.href}>
@@ -98,10 +142,42 @@ export function SiteHeader() {
             </ul>
           </nav>
 
-          <p className="type-small mobile-drawer__footer">
-            Specialist tiling &amp; bathroom renovations across Oslo &amp;
-            Akershus.
-          </p>
+          <div className="mobile-drawer__bottom">
+            <p className="type-small mobile-drawer__footer">
+              {siteMeta.drawerTagline}
+            </p>
+            <div
+              className="lang-switcher lang-switcher--dark"
+              role="navigation"
+              aria-label={siteMeta.languageSwitcherLabel}
+            >
+              <Link
+                href="/"
+                hrefLang="nb"
+                aria-current={locale === "no" ? "page" : undefined}
+                className={`lang-switcher__link${
+                  locale === "no" ? " is-active" : ""
+                }`}
+                onClick={() => setMenuOpen(false)}
+              >
+                Norsk
+              </Link>
+              <span className="lang-switcher__sep" aria-hidden="true">
+                /
+              </span>
+              <Link
+                href="/en"
+                hrefLang="en"
+                aria-current={locale === "en" ? "page" : undefined}
+                className={`lang-switcher__link${
+                  locale === "en" ? " is-active" : ""
+                }`}
+                onClick={() => setMenuOpen(false)}
+              >
+                English
+              </Link>
+            </div>
+          </div>
         </div>
       )}
     </>

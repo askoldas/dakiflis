@@ -1,23 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import { servicesContent } from "@/data/siteContent";
+import { SiteDictionary } from "@/data/siteContent";
 import { RevealBlock } from "@/components/RevealBlock";
 
 function GeometryDiagram({
   pattern,
+  label,
 }: {
   pattern: "herringbone" | "mitered" | "mosaic" | "bookmatched";
+  label: string;
 }) {
   if (pattern === "herringbone") {
     return (
-      <svg
-        viewBox="0 0 240 240"
-        width="240"
-        height="240"
-        role="img"
-        aria-label="Herringbone 45-degree axial tile layout diagram"
-      >
+      <svg viewBox="0 0 240 240" width="240" height="240" role="img" aria-label={label}>
         <g fill="none" stroke="#F4F4F3" strokeWidth="1.5">
           <rect x="20" y="20" width="200" height="200" stroke="#525250" />
           <path d="M40 120 L80 80 L100 100 L60 140 Z" fill="#1E1E1D" />
@@ -34,13 +30,7 @@ function GeometryDiagram({
 
   if (pattern === "mitered") {
     return (
-      <svg
-        viewBox="0 0 240 240"
-        width="240"
-        height="240"
-        role="img"
-        aria-label="45-degree mitered corner stone joint diagram"
-      >
+      <svg viewBox="0 0 240 240" width="240" height="240" role="img" aria-label={label}>
         <g fill="none" stroke="#F4F4F3" strokeWidth="1.5">
           <polygon points="36,48 168,48 192,72 60,72" fill="#2A2A28" />
           <polygon points="168,48 192,72 192,204 168,180" fill="#1E1E1D" />
@@ -55,13 +45,7 @@ function GeometryDiagram({
 
   if (pattern === "mosaic") {
     return (
-      <svg
-        viewBox="0 0 240 240"
-        width="240"
-        height="240"
-        role="img"
-        aria-label="Calibrated mosaic sheet stagger and radius diagram"
-      >
+      <svg viewBox="0 0 240 240" width="240" height="240" role="img" aria-label={label}>
         <g fill="none" stroke="#F4F4F3" strokeWidth="1.25">
           {Array.from({ length: 6 }).map((_, row) =>
             Array.from({ length: 6 }).map((__, col) => {
@@ -86,13 +70,7 @@ function GeometryDiagram({
   }
 
   return (
-    <svg
-      viewBox="0 0 240 240"
-      width="240"
-      height="240"
-      role="img"
-      aria-label="Large-format rectified slab layout diagram"
-    >
+    <svg viewBox="0 0 240 240" width="240" height="240" role="img" aria-label={label}>
       <g fill="none" stroke="#F4F4F3" strokeWidth="1.5">
         <rect x="28" y="28" width="92" height="184" fill="#1E1E1D" />
         <rect x="120" y="28" width="92" height="184" fill="#262624" />
@@ -104,7 +82,11 @@ function GeometryDiagram({
   );
 }
 
-export function ServicesSection() {
+interface ServicesSectionProps {
+  servicesContent: SiteDictionary["servicesContent"];
+}
+
+export function ServicesSection({ servicesContent }: ServicesSectionProps) {
   const [activeTechniqueId, setActiveTechniqueId] = useState(
     servicesContent.featureTechniques[0].id
   );
@@ -131,7 +113,8 @@ export function ServicesSection() {
       setActiveTechniqueId(next.id);
     } else if (event.key === "ArrowLeft") {
       event.preventDefault();
-      const prev = techniques[(index - 1 + techniques.length) % techniques.length];
+      const prev =
+        techniques[(index - 1 + techniques.length) % techniques.length];
       setActiveTechniqueId(prev.id);
     }
   };
@@ -150,7 +133,7 @@ export function ServicesSection() {
       {/* 1. Industrial & Commercial Tiling */}
       <article
         className="service-split service-split--left-media"
-        aria-labelledby="service-commercial-heading"
+        aria-labelledby={commercial.anchorId}
       >
         <figure className="service-split__media" style={{ margin: 0 }}>
           <img
@@ -164,7 +147,7 @@ export function ServicesSection() {
         </figure>
 
         <RevealBlock className="service-split__body">
-          <h3 id="service-commercial-heading" className="type-subhead">
+          <h3 id={commercial.anchorId} className="type-subhead">
             {commercial.title}
           </h3>
           <p className="type-lead service-split__summary">
@@ -184,10 +167,10 @@ export function ServicesSection() {
       {/* 2. Residential Tiling */}
       <article
         className="service-split service-split--right-media"
-        aria-labelledby="service-residential-heading"
+        aria-labelledby={residential.anchorId}
       >
         <RevealBlock className="service-split__body">
-          <h3 id="service-residential-heading" className="type-subhead">
+          <h3 id={residential.anchorId} className="type-subhead">
             {residential.title}
           </h3>
           <p className="type-lead service-split__summary">
@@ -218,7 +201,7 @@ export function ServicesSection() {
       {/* 3. Bespoke & Feature Tiling — Distinctive Visual & Interactive Moment */}
       <article
         className="feature-showcase"
-        aria-labelledby="service-specialist-heading"
+        aria-labelledby={specialist.anchorId}
       >
         <div className="tile-lines-dark" aria-hidden="true" />
         <div className="wrap feature-showcase__grid">
@@ -234,7 +217,7 @@ export function ServicesSection() {
           </figure>
 
           <div className="feature-showcase__content">
-            <h3 id="service-specialist-heading" className="type-head">
+            <h3 id={specialist.anchorId} className="type-head">
               {specialist.title}
             </h3>
 
@@ -245,7 +228,7 @@ export function ServicesSection() {
             <div
               className="technique-tabs"
               role="tablist"
-              aria-label="Bespoke tiling detailing methods"
+              aria-label={servicesContent.featureTablistLabel}
             >
               {techniques.map((tech, index) => (
                 <button
@@ -283,21 +266,23 @@ export function ServicesSection() {
                 <div className="technique-specs">
                   <div className="technique-spec">
                     <span className="technique-spec__label">
-                      Joint tolerance
+                      {servicesContent.specLabels.tolerance}
                     </span>
                     <span className="technique-spec__value">
                       {activeTechnique.jointTolerance}
                     </span>
                   </div>
                   <div className="technique-spec">
-                    <span className="technique-spec__label">Preparation</span>
+                    <span className="technique-spec__label">
+                      {servicesContent.specLabels.preparation}
+                    </span>
                     <span className="technique-spec__value">
                       {activeTechnique.substrateNote}
                     </span>
                   </div>
                   <div className="technique-spec">
                     <span className="technique-spec__label">
-                      Typical application
+                      {servicesContent.specLabels.application}
                     </span>
                     <span className="technique-spec__value">
                       {activeTechnique.application}
@@ -307,21 +292,24 @@ export function ServicesSection() {
               </div>
 
               <div className="technique-diagram">
-                <GeometryDiagram pattern={activeTechnique.patternType} />
+                <GeometryDiagram
+                  pattern={activeTechnique.patternType}
+                  label={activeTechnique.title}
+                />
               </div>
             </div>
           </div>
         </div>
       </article>
 
-      {/* 4. Bathroom Renovations (with Plumbing & Sanitary Installation) */}
+      {/* 4. Bathroom Renovations */}
       <article
         className="bathroom-chapter"
-        aria-labelledby="service-bathroom-heading"
+        aria-labelledby={bathroom.anchorId}
       >
         <div className="wrap bathroom-chapter__layout">
           <RevealBlock className="bathroom-chapter__copy">
-            <h3 id="service-bathroom-heading" className="type-subhead">
+            <h3 id={bathroom.anchorId} className="type-subhead">
               {bathroom.title}
             </h3>
             <p className="type-lead">{bathroom.summary}</p>

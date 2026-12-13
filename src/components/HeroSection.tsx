@@ -1,25 +1,11 @@
-import { servicesContent, siteMeta } from "@/data/siteContent";
+import { SiteDictionary } from "@/data/siteContent";
 
-const DISCIPLINE_LINKS = [
-  {
-    id: "service-commercial-heading",
-    title: servicesContent.items[0].title,
-  },
-  {
-    id: "service-residential-heading",
-    title: servicesContent.items[1].title,
-  },
-  {
-    id: "service-specialist-heading",
-    title: servicesContent.items[2].title,
-  },
-  {
-    id: "service-bathroom-heading",
-    title: servicesContent.items[3].title,
-  },
-];
+interface HeroSectionProps {
+  siteMeta: SiteDictionary["siteMeta"];
+  services: SiteDictionary["servicesContent"]["items"];
+}
 
-export function HeroSection() {
+export function HeroSection({ siteMeta, services }: HeroSectionProps) {
   return (
     <section id="top" className="hero" aria-labelledby="hero-heading">
       <div className="hero__tile-lines" aria-hidden="true" />
@@ -54,18 +40,21 @@ export function HeroSection() {
               {siteMeta.heroCta}
             </a>
             <a href="#services" className="hero__secondary-link">
-              Explore services
+              {siteMeta.heroSecondaryCta}
             </a>
           </div>
         </div>
       </div>
 
       <div className="wrap hero__meta-row hero__fade">
-        <nav className="hero__discipline-bar" aria-label="Service disciplines">
-          {DISCIPLINE_LINKS.map((item) => (
+        <nav
+          className="hero__discipline-bar"
+          aria-label={siteMeta.disciplinesAriaLabel}
+        >
+          {services.map((item) => (
             <a
               key={item.id}
-              href={`#${item.id}`}
+              href={`#${item.anchorId}`}
               className="hero__discipline-link"
             >
               {item.title}

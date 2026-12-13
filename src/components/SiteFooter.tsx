@@ -1,22 +1,30 @@
-import { contactContent, siteMeta } from "@/data/siteContent";
+import { SiteDictionary } from "@/data/siteContent";
 import { DakiflisLogo } from "@/components/DakiflisLogo";
 
-export function SiteFooter() {
+interface SiteFooterProps {
+  siteMeta: SiteDictionary["siteMeta"];
+  footerContent: SiteDictionary["footerContent"];
+}
+
+export function SiteFooter({ siteMeta, footerContent }: SiteFooterProps) {
   return (
     <footer className="site-footer">
       <div className="wrap">
-        <p className="site-footer__note">{contactContent.footerStatement}</p>
+        <p className="site-footer__note">{footerContent.statement}</p>
 
         <div className="site-footer__stage">
           <a
             href="#top"
             className="site-footer__wordmark"
-            aria-label={`${siteMeta.brandName} — return to top of page`}
+            aria-label={siteMeta.returnToTopLabel}
           >
-            <DakiflisLogo className="site-footer__logo-svg" />
+            <DakiflisLogo inverted className="site-footer__logo-svg" />
           </a>
 
-          <nav className="site-footer__links" aria-label="Footer navigation">
+          <nav
+            className="site-footer__links"
+            aria-label={footerContent.navAriaLabel}
+          >
             {siteMeta.navigation.map((item) => (
               <a key={item.href} href={item.href} className="site-footer__link">
                 {item.label}
@@ -26,12 +34,10 @@ export function SiteFooter() {
         </div>
 
         <div className="site-footer__bottom">
-          <p className="site-footer__copyright">
-            © 2026 {siteMeta.brandName}. All rights reserved.
-          </p>
+          <p className="site-footer__copyright">{footerContent.copyright}</p>
 
           <p className="site-footer__credit">
-            Website by{" "}
+            {footerContent.websiteByPrefix}{" "}
             <a
               href="https://askold.me"
               target="_blank"
@@ -43,7 +49,7 @@ export function SiteFooter() {
           </p>
 
           <a href="#top" className="site-footer__top-link">
-            Back to top ↑
+            {footerContent.backToTop}
           </a>
         </div>
       </div>

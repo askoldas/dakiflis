@@ -3,20 +3,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ClientReferenceEntry,
-  clientsContent,
   ServiceCategoryId,
+  SiteDictionary,
 } from "@/data/siteContent";
 import { RevealBlock } from "@/components/RevealBlock";
 
 type FilterOption = "all" | ServiceCategoryId;
-
-const FILTER_OPTIONS: { id: FilterOption; label: string }[] = [
-  { id: "all", label: "All disciplines" },
-  { id: "industrial-commercial", label: "Industrial & Commercial" },
-  { id: "residential", label: "Residential" },
-  { id: "specialist-feature", label: "Bespoke & Feature" },
-  { id: "bathroom-renovations", label: "Bathroom Renovations" },
-];
 
 function PartnerLogo({
   logoId,
@@ -156,7 +148,11 @@ function PartnerLogo({
 
 const padIndex = (n: number) => String(n).padStart(2, "0");
 
-export function ClientsSection() {
+interface ClientsSectionProps {
+  clientsContent: SiteDictionary["clientsContent"];
+}
+
+export function ClientsSection({ clientsContent }: ClientsSectionProps) {
   const [activeFilter, setActiveFilter] = useState<FilterOption>("all");
   const trackRef = useRef<HTMLDivElement>(null);
   const [canScrollPrev, setCanScrollPrev] = useState(false);
@@ -194,9 +190,7 @@ export function ClientsSection() {
         setCurrentSlide(visibleProjects.length);
       } else {
         const index = Math.round(track.scrollLeft / step) + 1;
-        setCurrentSlide(
-          Math.min(visibleProjects.length, Math.max(1, index))
-        );
+        setCurrentSlide(Math.min(visibleProjects.length, Math.max(1, index)));
       }
     } else {
       setCurrentSlide(1);
@@ -277,9 +271,9 @@ export function ClientsSection() {
           <div
             className="filter-row"
             role="group"
-            aria-label="Filter projects by service category"
+            aria-label={clientsContent.filterAriaLabel}
           >
-            {FILTER_OPTIONS.map((option) => (
+            {clientsContent.filters.map((option) => (
               <button
                 key={option.id}
                 type="button"
@@ -295,7 +289,7 @@ export function ClientsSection() {
           <div
             className="carousel-nav"
             role="group"
-            aria-label="Browse selected projects"
+            aria-label={clientsContent.browseAriaLabel}
           >
             <span className="carousel-counter" aria-live="polite">
               {padIndex(currentSlide)} / {padIndex(visibleProjects.length)}
@@ -303,17 +297,11 @@ export function ClientsSection() {
             <button
               type="button"
               className="carousel-arrow"
-              aria-label="Previous projects"
+              aria-label={clientsContent.prevProjectsLabel}
               disabled={!canScrollPrev}
               onClick={() => scrollCarousel(-1)}
             >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 20 20"
-                fill="none"
-                aria-hidden="true"
-              >
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path
                   d="M12.5 4.5L7 10L12.5 15.5"
                   stroke="currentColor"
@@ -325,17 +313,11 @@ export function ClientsSection() {
             <button
               type="button"
               className="carousel-arrow"
-              aria-label="Next projects"
+              aria-label={clientsContent.nextProjectsLabel}
               disabled={!canScrollNext}
               onClick={() => scrollCarousel(1)}
             >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 20 20"
-                fill="none"
-                aria-hidden="true"
-              >
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path
                   d="M7.5 4.5L13 10L7.5 15.5"
                   stroke="currentColor"
@@ -353,7 +335,7 @@ export function ClientsSection() {
         className="projects-carousel"
         role="region"
         aria-roledescription="carousel"
-        aria-label="Selected projects"
+        aria-label={clientsContent.carouselAriaLabel}
         tabIndex={0}
         onScroll={updateScrollBounds}
         onKeyDown={handleTrackKeyDown}
@@ -383,9 +365,10 @@ export function ClientsSection() {
       </div>
 
       <div className="wrap">
-        {/* Row 1: Trusted by (minimalist hairline-divided monochrome strip) */}
         <RevealBlock className="clients-references-row">
-          <h3 className="clients-row-label">Trusted by</h3>
+          <h3 className="clients-row-label">
+            {clientsContent.trustedByHeading}
+          </h3>
           <div className="client-strip">
             {clientsContent.clientReferences.map((item) => (
               <div key={item.id} className="client-strip__item">
@@ -398,10 +381,11 @@ export function ClientsSection() {
           </div>
         </RevealBlock>
 
-        {/* Row 2: Client feedback (editorial endorsement layout) */}
         <RevealBlock className="feedback-row">
           <div className="feedback-bar">
-            <h3 className="clients-row-label">Client feedback</h3>
+            <h3 className="clients-row-label">
+              {clientsContent.feedbackHeading}
+            </h3>
 
             <div className="feedback-controls">
               <span className="feedback-counter" aria-live="polite">
@@ -410,17 +394,11 @@ export function ClientsSection() {
               <button
                 type="button"
                 className="feedback-arrow"
-                aria-label="Previous client feedback"
+                aria-label={clientsContent.prevFeedbackLabel}
                 disabled={feedbackIndex === 0}
                 onClick={() => stepFeedback(-1)}
               >
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  aria-hidden="true"
-                >
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                   <path
                     d="M15.5 10H4.5M4.5 10L9 5.5M4.5 10L9 14.5"
                     stroke="currentColor"
@@ -432,17 +410,11 @@ export function ClientsSection() {
               <button
                 type="button"
                 className="feedback-arrow"
-                aria-label="Next client feedback"
+                aria-label={clientsContent.nextFeedbackLabel}
                 disabled={feedbackIndex === testimonials.length - 1}
                 onClick={() => stepFeedback(1)}
               >
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  aria-hidden="true"
-                >
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                   <path
                     d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5"
                     stroke="currentColor"

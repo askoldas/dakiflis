@@ -22,8 +22,10 @@ export function ContactSection({
   const [contactInfo, setContactInfo] = useState("");
   const [serviceType, setServiceType] = useState(projectTypes[0] ?? "");
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submittedName, setSubmittedName] = useState<string | null>(null);
   const [submittedService, setSubmittedService] = useState<string | null>(null);
 
@@ -54,33 +56,61 @@ export function ContactSection({
     return nextErrors;
   };
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
+      setSubmitError(null);
       setSubmittedName(null);
       return;
     }
 
     setErrors({});
+    setSubmitError(null);
+    setSubmittedName(null);
     setIsSubmitting(true);
 
     const capturedName = name.trim();
+    const capturedContact = contactInfo.trim();
     const capturedService = serviceType;
+    const capturedMessage = message.trim();
 
-    window.setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: capturedName,
+          contactInfo: capturedContact,
+          serviceType: capturedService,
+          message: capturedMessage,
+          website,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
       setSubmittedName(capturedName);
       setSubmittedService(capturedService);
       setName("");
       setContactInfo("");
       setMessage("");
-    }, 450);
+      setWebsite("");
+    } catch {
+      setSubmitError(form.errors.submitFailed);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const clearFieldError = (field: keyof FieldErrors) => {
     setSubmittedName(null);
+    setSubmitError(null);
     setErrors((prev) => {
       if (!prev[field]) return prev;
       const updated = { ...prev };
@@ -138,6 +168,19 @@ export function ContactSection({
 
         <div className="contact__form-col">
           <form className="contact-form" onSubmit={handleSubmit} noValidate>
+            <div className="contact-honeypot" aria-hidden="true">
+              <label htmlFor="enquiry-website">Website</label>
+              <input
+                id="enquiry-website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={website}
+                onChange={(e) => setWebsite(e.target.value)}
+              />
+            </div>
+
             <div className="contact-form__row">
               <div className="field-group">
                 <label htmlFor="enquiry-name">{form.nameLabel}</label>
@@ -251,6 +294,16 @@ export function ContactSection({
                 {isSubmitting ? form.submittingLabel : form.submitLabel}
               </button>
             </div>
+
+            {submitError && (
+              <div
+                className="form-feedback form-feedback--error"
+                role="alert"
+                aria-live="assertive"
+              >
+                {submitError}
+              </div>
+            )}
 
             {submittedName && (
               <div className="form-feedback" role="status" aria-live="polite">

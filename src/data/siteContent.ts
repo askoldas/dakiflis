@@ -155,6 +155,7 @@ export interface SiteDictionary {
         emailInvalid: string;
         contactInvalid: string;
         outlineTooShort: string;
+        submitFailed: string;
       };
       confirmationPrefix: string;
       confirmationMiddle: string;
@@ -552,6 +553,8 @@ export const dictionaries: Record<Locale, SiteDictionary> = {
             "Vennligst oppgi et gyldig telefonnummer (minst 8 siffer) eller e-postadresse.",
           outlineTooShort:
             "Beskriv prosjektet kort før du sender (minst 10 tegn).",
+          submitFailed:
+            "Noe gikk galt ved sending av forespørselen. Prøv igjen, eller kontakt oss direkte på post@dakiflis.no / +47 966 55 658.",
         },
         confirmationPrefix: "Takk,",
         confirmationMiddle: ". Forespørselen din om",
@@ -949,6 +952,8 @@ export const dictionaries: Record<Locale, SiteDictionary> = {
             "Please enter a valid phone number (at least 8 digits) or email address.",
           outlineTooShort:
             "Please share a short outline of your project (at least 10 characters).",
+          submitFailed:
+            "Something went wrong while sending your enquiry. Please try again, or contact us directly at post@dakiflis.no / +47 966 55 658.",
         },
         confirmationPrefix: "Thank you,",
         confirmationMiddle: ". Your enquiry regarding",

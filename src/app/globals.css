@@ -1699,6 +1699,22 @@ textarea.field-input {
   line-height: 1.45;
 }
 
+.form-feedback--error {
+  background-color: transparent;
+  color: var(--dark-ink);
+  border: 1px solid var(--dark-ink);
+}
+
+.contact-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
 @media (max-width: 920px) {
   .contact__grid {
     grid-template-columns: 1fr;

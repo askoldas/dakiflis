@@ -86,7 +86,7 @@ export async function POST(request: Request) {
 
   const from =
     process.env.RESEND_FROM_EMAIL?.trim() || "DAKIFLIS <noreply@dakiflis.no>";
-  const to = process.env.CONTACT_TO_EMAIL?.trim() || "post@dakiflis.no";
+  const to = process.env.CONTACT_TO_EMAIL?.trim() || "info@dakiflis.no";
   const cleanName = sanitizeHeader(name);
   const cleanService = sanitizeHeader(serviceType);
   const isEmailContact = EMAIL_PATTERN.test(contactInfo);

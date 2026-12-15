@@ -529,7 +529,7 @@ export const dictionaries: Record<Locale, SiteDictionary> = {
       serviceAreaLabel: "Tjenesteområde",
       serviceAreaValue: "Oslo og Akershus (Stor-Oslo)",
       emailLabel: "Direkte e-post",
-      emailValue: "post@dakiflis.no",
+      emailValue: "info@dakiflis.no",
       phoneLabel: "Telefon",
       phoneValue: "+47 966 55 658",
       form: {
@@ -554,7 +554,7 @@ export const dictionaries: Record<Locale, SiteDictionary> = {
           outlineTooShort:
             "Beskriv prosjektet kort før du sender (minst 10 tegn).",
           submitFailed:
-            "Noe gikk galt ved sending av forespørselen. Prøv igjen, eller kontakt oss direkte på post@dakiflis.no / +47 966 55 658.",
+            "Noe gikk galt ved sending av forespørselen. Prøv igjen, eller kontakt oss direkte på info@dakiflis.no / +47 966 55 658.",
         },
         confirmationPrefix: "Takk,",
         confirmationMiddle: ". Forespørselen din om",
@@ -928,7 +928,7 @@ export const dictionaries: Record<Locale, SiteDictionary> = {
       serviceAreaLabel: "Service area",
       serviceAreaValue: "Oslo & Akershus (Greater Oslo Region)",
       emailLabel: "Direct email",
-      emailValue: "post@dakiflis.no",
+      emailValue: "info@dakiflis.no",
       phoneLabel: "Telephone",
       phoneValue: "+47 966 55 658",
       form: {
@@ -953,7 +953,7 @@ export const dictionaries: Record<Locale, SiteDictionary> = {
           outlineTooShort:
             "Please share a short outline of your project (at least 10 characters).",
           submitFailed:
-            "Something went wrong while sending your enquiry. Please try again, or contact us directly at post@dakiflis.no / +47 966 55 658.",
+            "Something went wrong while sending your enquiry. Please try again, or contact us directly at info@dakiflis.no / +47 966 55 658.",
         },
         confirmationPrefix: "Thank you,",
         confirmationMiddle: ". Your enquiry regarding",
